@@ -3,7 +3,9 @@ from scipy import signal
 SR = 44100
 import json as _j, os as _os
 WARP = _j.load(open('audio/warp.json')) if _os.path.exists('audio/warp.json') else None
+HOOK, CUT = 3.0, .95   # the first line was shortened by CUT seconds: every cue after HOOK is written in the old time
 def toNew(x):
+    if x > HOOK: x -= CUT
     if not WARP: return x
     A = WARP['anchors']
     if x <= A[0][0]: return x - A[0][0] + A[0][1]
@@ -92,7 +94,7 @@ def twang(f=190, dur=.6):
     n = int(dur * SR); t = T(n); fr = f * (1 + .06 * np.sin(2 * np.pi * 11 * t))
     return np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)) * np.exp(-t * 7) * .25 + hp(rng.standard_normal(n), 1500) * np.exp(-t * 70) * .9
 for w in [3.74, 5.92, 9.12, 13.28, 15.28, 18.0, 28.16, 30.0]: place(sfx, whoosh(.36), w - .22, .32)
-for a0, b0, g in [(0.3, 3.7, .28), (5.92, 9.1, .35), (9.12, 11.42, .4), (13.28, 15.2, .2), (15.28, 17.95, .2), (26.16, 27.6, .45), (29.62, 35.2, .4)]: place(sfx, wind(b0 - a0), a0, g)
+for a0, b0, g in [(0.3, 2.75, .28), (5.92, 9.1, .35), (9.12, 11.42, .4), (13.28, 14.4, .15), (15.28, 17.95, .2), (26.16, 27.6, .45), (29.62, 35.2, .4)]: place(sfx, wind(b0 - a0), a0, g)
 # B dream
 place(sfx, sparkle_sfx(), 3.95, .3); place(sfx, boing(200, .4), 5.09, .35); place(sfx, sparkle_sfx(), 5.15, .3)
 # C arrows
@@ -101,7 +103,7 @@ place(sfx, pop(500), 6.27, .4); place(sfx, pop(650), 7.87, .4); place(sfx, chime
 for i in range(20): place(sfx, tick(), 9.12 + 2.3 * ((i + 1) / 21) ** .5, .3)
 place(sfx, thud(48, .7), 11.42, 1.0); place(sfx, clang(210, .8), 11.42, .5)
 # E jump, bonk, -10
-place(sfx, boing(260, .3), 13.68, .4); place(sfx, clang(520, .7), 13.96, .55); place(sfx, tweet(), 14.05, .12); place(sfx, pop(700), 14.6, .18); place(sfx, chime(1046, .6), 15.1, .15)
+place(sfx, boing(260, .3), 13.68, .4); place(sfx, clang(520, .7), 13.96, .55); place(sfx, tweet(), 14.0, .06); place(sfx, chime(1046, .6), 15.1, .1)
 # F
 for i in range(3): place(sfx, pop(420 + 90 * i), 15.6 + i * .16, .35)
 for h in [16.6, 17.0, 17.4]: place(sfx, boing(280, .25), h, .16); place(sfx, thud(85, .18), h + .36, .25)
@@ -202,11 +204,11 @@ def sneak(t0, t1, g=1.0):
         place(music, reed(steps[i % 8] + 12, .2, .8), t, g); place(music, pizz(steps[i % 8], .35, .6), t, g)
         t += BEAT * (1 if i % 2 == 0 else 1); i += 1
 # hook: tense but playful
-sneak(.35, 3.7, .9); place(music, strings((50, 56, 62), 3.7, .3), 0)
+sneak(.35, 2.75, .9); place(music, strings((50, 56, 62), 2.75, .3), 0)
 playful(3.74, 5.9, DMAJ, .8); place(music, strings((62, 66, 69), 2.2, .3), 3.74)
 sneak(5.92, 9.0, .9); place(music, strings((50, 57, 62), 3.2, .3), 5.92)
 for k, m in enumerate([50, 53, 57, 62, 65, 69, 74, 77]): place(music, pizz(m, .4, .5), 9.2 + k * .27)
-playful(13.28, 15.25, DM, .7, glock_on=False)
+playful(13.28, 15.25, DM, .45, glock_on=False)
 sneak(15.28, 17.9, .9)
 playful(18.0, 23.6, DMAJ, .9)
 place(music, strings((50, 56, 62), 1.4, .4), 23.7)

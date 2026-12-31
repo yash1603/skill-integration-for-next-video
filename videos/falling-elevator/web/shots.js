@@ -69,7 +69,7 @@ function coffee(c, x, y, rot, float, t) {
 }
 // A hook
 SHOTS.push({ start: 0, end: 3.74, tr: 'whip', draw(ctx, lt, t) {
-  fallScene(ctx, lt, t, 1.0 + lt * .035, Math.max(1, 10 - Math.floor(lt * 2.6)), c => {
+  fallScene(ctx, lt, t, 1.0 + lt * .035, Math.max(1, 10 - Math.floor(lt * 3.4)), c => {
     const y = kf(lt, [[0, -170], [.9, -90], [1.8, -190], [2.7, -80], [3.7, -200]]);
     guy(c, C(floatPose(t), { x: 40 + Math.sin(t * 1.7) * 45, y, s: 620, lean: Math.sin(t * 2.3) * .16, headTilt: Math.sin(t * 5) * .08, face: SCREAM }));
     coffee(c, -285 + Math.sin(t * 2) * 10, -735 + Math.cos(t * 2.4) * 22 - 22, t * 1.2, 1, t);
@@ -241,3 +241,5 @@ SHOTS.push({ start: 33.2, end: 35.24, tr: 'cut', draw(ctx, lt, t) {
     guy(c, C(fl > 0 ? P : { arms: { L: [.45 + crouch * .5, -.2], R: [.45 + crouch * .5, -.2] }, legs: { L: [.15 + crouch * .4, -.05 - crouch], R: [.15 + crouch * .4, -.05 - crouch] } }, { x: 40 * fl, y: fl > 0 ? -170 * easeOut(fl) : 0, s: 620, squash: 1 - crouch * .2, face: fl > .5 ? SCREAM : fl > 0 ? { eyes: 'normal', mouth: 'grin' } : { eyes: 'normal', mouth: 'smirk', look: [0, up < 1 ? -.3 : 0], browOne: 1, browAng: .2 } })); c.restore();
   });
 } });
+// the first line was shortened: the hook ends CUT seconds earlier and everything after it moves up
+const CUT = .95; SHOTS.forEach((s, i) => { if (i) s.start -= CUT; s.end -= CUT; });

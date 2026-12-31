@@ -1,47 +1,47 @@
 1
-00:00:00,160 --> 00:00:03,760
-What if you jump right before a falling elevator hits the ground?
+00:00:00,160 --> 00:00:02,800
+Can jumping save you in a falling elevator?
 
 2
-00:00:03,760 --> 00:00:05,920
+00:00:02,800 --> 00:00:04,960
 Some people think you'd land like a feather.
 
 3
-00:00:05,920 --> 00:00:09,120
+00:00:04,960 --> 00:00:08,160
 But you're falling too, just as fast as the elevator.
 
 4
-00:00:09,120 --> 00:00:13,280
+00:00:08,160 --> 00:00:12,320
 Fall ten floors, and you hit at about eighty five kilometers an hour.
 
 5
-00:00:13,280 --> 00:00:15,280
+00:00:12,320 --> 00:00:14,320
 Your best jump takes away only ten.
 
 6
-00:00:15,280 --> 00:00:18,000
+00:00:14,320 --> 00:00:17,040
 And you can't see the ground, so when do you jump?
 
 7
-00:00:18,000 --> 00:00:20,080
+00:00:17,040 --> 00:00:19,120
 Luckily, this almost never happens.
 
 8
-00:00:20,080 --> 00:00:25,760
+00:00:19,120 --> 00:00:24,800
 Most tall elevators hang from several steel cables, and each one can hold the car alone.
 
 9
-00:00:25,760 --> 00:00:28,160
+00:00:24,800 --> 00:00:27,200
 If they all snap, brakes grab the rails.
 
 10
-00:00:28,160 --> 00:00:30,000
+00:00:27,200 --> 00:00:29,040
 So what if the brakes fail too?
 
 11
-00:00:30,000 --> 00:00:33,200
+00:00:29,040 --> 00:00:32,240
 Experts say lie flat on your back, and cover your head.
 
 12
-00:00:33,200 --> 00:00:34,618
+00:00:32,240 --> 00:00:33,667
 Unless you still want to jump.
