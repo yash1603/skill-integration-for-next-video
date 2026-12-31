@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+# installed packages and models
+node_modules/
+.venv/
+__pycache__/
+# rendered output (rebuild with each video's build.sh)
+*.mp4
+*.plugin
+.work/
+*.snaps/
+*.sheet.jpg
+videos/*/seg/
+videos/*/stills/
+videos/*/*.jpg
+videos/*/*.words.json
+videos/*/voice-sample.mp3
+videos/*/audio/mix.wav
+videos/*/audio/line_*.wav
+videos/*/audio/vo_kokoro.wav
+.DS_Store
+videos/*/audio/vo.words.json

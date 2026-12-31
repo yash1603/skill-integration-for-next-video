@@ -1,0 +1,8 @@
+{
+  "name": "animation-skills",
+  "version": "1.2.0",
+  "description": "Six skills that make vertical animations for Shorts and Reels: zach-d-films, stick-figure, minimalistic-graphics, breakdown, map-route and graph. A subset of Artem Novitckii's claude-animation-skills (MIT).",
+  "author": { "name": "Artem Novitckii", "url": "https://novitckii.com" },
+  "repository": "https://github.com/artemnovitckii/claude-animation-skills",
+  "license": "MIT"
+}
