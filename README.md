@@ -2,6 +2,7 @@
 
 - `animation-skills/`: six Claude Code animation skills (`zach-d-films`, `stick-figure`, `minimalistic-graphics`, `breakdown`, `map-route`, `graph`). A subset of [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) by Artem Novitckii, MIT licensed (see `animation-skills/LICENSE`).
 - `videos/falling-elevator/`: source of the Short "What if you jump in a falling elevator?" (script, voice, scenes, sound, subtitles).
+- `.claude/skills/`: links to the six skills, so Claude Code finds them when it opens this repository.
 - `examples/`: sample specs for the four quick skills.
 
 Rendered videos, installed packages and voice models are not stored here.
