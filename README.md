@@ -18,3 +18,5 @@ bash animation-skills/kit/setup.sh --voice
 ```bash
 bash videos/falling-elevator/build.sh
 ```
+
+`videos/midnight-pizza/` is the source of the Max & Bones Short "Never Open the Door at Midnight" (two voices, lip sync). Build it with `bash videos/midnight-pizza/build.sh`; its YouTube text is in `PUBLISH.md`.
